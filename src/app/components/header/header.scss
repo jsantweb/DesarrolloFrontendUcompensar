@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  background-color: #333;
+  color: white;
+  padding: 1rem 0;
+}
+
+.main-header {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffd700; // A gold color, fitting for a bakery
+}
+
+.user-greeting {
+  color: #e0e0e0;
+  font-style: italic;
+}
+
+.logout-button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  padding: 0;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #ffd700;
+  }
+}

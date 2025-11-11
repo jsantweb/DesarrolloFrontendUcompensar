@@ -1,0 +1,29 @@
+<header class="main-header">
+  <nav class="main-nav">
+    <a class="logo" routerLink="/home">
+      Pastelería Dulce Rincón
+    </a>
+    <ul class="nav-links">
+      <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+      <li><a routerLink="/products" routerLinkActive="active">Productos</a></li>
+      <li><a routerLink="/about-us" routerLinkActive="active">Sobre Nosotros</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contacto</a></li>
+
+      <li>
+        <a routerLink="/order" routerLinkActive="active" class="cart-link">
+          Carrito
+          @if (cartItemCount() > 0) {
+            <span class="cart-count">{{ cartItemCount() }}</span>
+          }
+        </a>
+      </li>
+
+      @if (currentUser(); as user) {
+        <li class="user-greeting">Hola, {{ user.name }}</li>
+        <li><a (click)="logout()" class="logout-button">Logout</a></li>
+      } @else {
+        <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
+      }
+    </ul>
+  </nav>
+</header>

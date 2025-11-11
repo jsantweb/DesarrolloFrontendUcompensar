@@ -1,0 +1,29 @@
+<div class="calculator-container">
+  <h1>Calculadora Reactiva</h1>
+  <form [formGroup]="calculatorForm" class="calculator-form">
+    <div class="form-group">
+      <label for="num1">Número 1</label>
+      <input id="num1" type="number" formControlName="num1">
+    </div>
+
+    <div class="form-group">
+      <label>Operación</label>
+      <div class="operation-buttons">
+        <button type="button" (click)="setOperation('add')" [class.active]="calculatorForm.value.operation === 'add'">+</button>
+        <button type="button" (click)="setOperation('subtract')" [class.active]="calculatorForm.value.operation === 'subtract'">-</button>
+        <button type="button" (click)="setOperation('multiply')" [class.active]="calculatorForm.value.operation === 'multiply'">*</button>
+        <button type="button" (click)="setOperation('divide')" [class.active]="calculatorForm.value.operation === 'divide'">/</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="num2">Número 2</label>
+      <input id="num2" type="number" formControlName="num2">
+    </div>
+  </form>
+
+  <div class="result-container">
+    <h2>Resultado:</h2>
+    <p class="result">{{ result() }}</p>
+  </div>
+</div>
